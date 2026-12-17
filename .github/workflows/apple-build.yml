@@ -1,0 +1,48 @@
+name: NotSes Apple Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open source package
+        run: unzip -q NotSes_Apple_Projesi.zip
+      - name: Core tests
+        working-directory: NotSesApple
+        run: |
+          mkdir -p BuildLogs
+          set -o pipefail
+          swift test 2>&1 | tee BuildLogs/core.log
+      - name: Mac universal build
+        working-directory: NotSesApple
+        run: |
+          set -o pipefail
+          xcodebuild -project NotSes.xcodeproj -scheme NotSes-Mac -configuration Release -destination "platform=macOS" -derivedDataPath Build ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build 2>&1 | tee BuildLogs/mac.log
+      - name: iPad simulator build
+        working-directory: NotSesApple
+        run: |
+          set -o pipefail
+          xcodebuild -project NotSes.xcodeproj -scheme NotSes-iPad -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath Build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee BuildLogs/ipad.log
+      - name: Package developer build
+        working-directory: NotSesApple
+        run: |
+          mkdir -p Build/Artifacts
+          ditto -c -k --sequesterRsrc --keepParent Build/Build/Products/Release/NotSes.app Build/Artifacts/NotSes-Mac-UNSIGNED.zip
+          echo "Developer build only: not signed or notarized for installation." > Build/Artifacts/READ-ME.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NotSes-build-and-logs
+          path: |
+            NotSesApple/BuildLogs
+            NotSesApple/Build/Artifacts
+          retention-days: 7
