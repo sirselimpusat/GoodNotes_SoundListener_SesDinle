@@ -27,17 +27,36 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project NotSes.xcodeproj -scheme NotSes-Mac -configuration Release -destination "platform=macOS" -derivedDataPath Build ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build 2>&1 | tee BuildLogs/mac.log
+      - name: Mac launch check
+        working-directory: NotSesApple
+        run: |
+          codesign --force --sign - --entitlements Config/macOS.entitlements Build/Build/Products/Release/NotSes.app
+          open Build/Build/Products/Release/NotSes.app
+          sleep 4
+          pgrep -x NotSes
+          screencapture -x BuildLogs/NotSes-Mac.png
       - name: iPad simulator build
         working-directory: NotSesApple
         run: |
           set -o pipefail
           xcodebuild -project NotSes.xcodeproj -scheme NotSes-iPad -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath Build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee BuildLogs/ipad.log
+      - name: iPad device archive
+        working-directory: NotSesApple
+        run: |
+          set -o pipefail
+          xcodebuild -project NotSes.xcodeproj -scheme NotSes-iPad -configuration Release -destination "generic/platform=iOS" -archivePath Build/NotSes-iPad.xcarchive CODE_SIGNING_ALLOWED=NO archive 2>&1 | tee BuildLogs/ipad-device.log
       - name: Package developer build
         working-directory: NotSesApple
         run: |
           mkdir -p Build/Artifacts
-          ditto -c -k --sequesterRsrc --keepParent Build/Build/Products/Release/NotSes.app Build/Artifacts/NotSes-Mac-UNSIGNED.zip
-          echo "Developer build only: not signed or notarized for installation." > Build/Artifacts/READ-ME.txt
+          ditto -c -k --sequesterRsrc --keepParent Build/Build/Products/Release/NotSes.app Build/Artifacts/NotSes-Mac-DENEME.zip
+          echo "Developer test build. Ad-hoc signed only; NOT Developer ID signed or notarized. iPad archive is not installable." > Build/Artifacts/READ-ME.txt
+          mkdir -p Build/Installer
+          ditto Build/Build/Products/Release/NotSes.app Build/Installer/NotSes.app
+          cp Build/Artifacts/READ-ME.txt Build/Installer/READ-ME.txt
+          ln -s /Applications Build/Installer/Applications
+          hdiutil create -volname NotSes -srcfolder Build/Installer -ov -format UDZO Build/Artifacts/NotSes-Mac-DENEME.dmg
+          ditto -c -k --keepParent Build/NotSes-iPad.xcarchive Build/Artifacts/NotSes-iPad-UNSIGNED-ARCHIVE.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
