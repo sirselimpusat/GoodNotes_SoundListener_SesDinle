@@ -14,7 +14,7 @@ GoodNotes_SoundListener_SesDinle, öğrencilerin ders kayıtlarını yolculukta 
 - Safari’de bağlantıyı açın; Paylaş → Ana Ekrana Ekle → Ekle adımlarıyla ana ekranınıza ekleyin.
 - TestFlight, davet kodu, Apple Developer üyeliği veya ChatGPT hesabı gerekmez.
 - 1×, 1.25×, 1.5×, 1.75× ve 2× hızlarında dinleyin; ileri/geri alın ve kaldığınız konuma dönün.
-- “Ses dosyasını kaydet” ile seçili kaydı dışa aktarın. iPhone paylaşım ekranında “Dosyalara Kaydet” seçilebilir. Özgün M4A kayıt M4A olarak, diğer desteklenen biçimler kendi uzantılarıyla kaydedilir; ses dönüştürülmez.
+- “Ses dosyasını kaydet” ile seçili kaydı dışa aktarın. Düğme doğrudan indirmeyi başlatır; ayrı bir indirme bağlantısı yoktur. Özgün M4A kayıt M4A olarak, diğer desteklenen biçimler kendi uzantılarıyla kaydedilir; ses dönüştürülmez.
 - Çevrimdışı hazırlık tamamlandıktan ve ders cihazda saklandıktan sonra internet olmadan kullanım için tasarlanmıştır. İlk denemeyi uçak modunda yapın.
 - Dosyalar tarayıcıda işlenir, sunucuya yüklenmez. Tarayıcı verileri silinirse dersleri tekrar seçmeniz gerekebilir.
 
@@ -27,7 +27,7 @@ GoodNotes_SoundListener_SesDinle helps students revisit their lectures while com
 - Open the link in Safari and choose Share → Add to Home Screen → Add.
 - No ChatGPT account, TestFlight invitation or Apple Developer membership is needed to use the web app.
 - Listen at 1×, 1.25×, 1.5×, 1.75× or 2×; seek, skip and return to saved positions.
-- Export the selected original recording with “Ses dosyasını kaydet”. On iPhone, use Save to Files in the share sheet. M4A stays M4A; other supported formats keep their original extensions. No transcoding is performed.
+- Export the selected original recording with “Ses dosyasını kaydet”. The button starts a direct browser download; there is no separate download link. M4A stays M4A; other supported formats keep their original extensions. No transcoding is performed.
 - Designed for offline use after the app is cached and the lesson is saved on that device. Test in airplane mode before travelling.
 - Documents are processed locally in the browser, not uploaded. Clearing browser data may remove saved lessons.
 
