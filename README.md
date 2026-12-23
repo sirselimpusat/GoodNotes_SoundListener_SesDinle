@@ -33,6 +33,12 @@ GoodNotes_SoundListener_SesDinle helps students revisit their lectures while com
 
 This does not generate speech from PDFs. Lock-screen playback and sharing depend on the device/browser and need testing on your device. Some Goodnotes variants or audio codecs may not work. Maximum input size: 256 MB.
 
+## Otomatik dil / Automatic language
+
+Safari veya tarayıcının birincil dili Türkçeyse arayüz Türkçe, diğer tüm dillerde İngilizce açılır. Düğmeler, kullanım açıklamaları, kayıt listeleri, erişilebilirlik etiketleri ve uygulama hata mesajları çevrilir. Ders sesi ve kullanıcının dosya adları çevrilmez. Çeviriler uygulamanın içindedir; harici çeviri servisi kullanılmaz.
+
+The interface uses Turkish when the browser’s primary language is Turkish; all other language preferences use English. Buttons, guidance, recording labels, accessibility labels and app error messages are localized. Audio and user filenames are not translated. Translations are bundled locally, without an external translation service. Native OS file-picker text follows the device/browser language.
+
 ## Varsayılan dosya filtresi / Default file filter
 
 “Dosya seç” düğmesi varsayılan olarak .goodnotes dosyalarını filtreler. Safari’nin Dosyalar ekranında filtre gösterimi cihaz ve tarayıcıya bağlı olabilir; gerekirse Dosyalar içinde .goodnotes dosyanızı seçin.
