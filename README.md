@@ -5,11 +5,11 @@
 
 ### Uygulamayı aç / Open the app
 
-**https://notses-ders-dinle.memorableskylark3.chatgpt.site**
+**https://goodnotes-soundlistener-sesdinle.memorableskylark3.chatgpt.site**
 
 ## Türkçe
 
-NotSes, öğrencilerin ders kayıtlarını yolculukta veya tekrar yaparken kolayca dinleyebilmesi için hazırlanmıştır. Ses kaydını içeren özgün .goodnotes dosyanızı seçin; mevcut kaydı Goodnotes uygulamasını açmadan dinleyin.
+GoodNotes_SoundListener_SesDinle, öğrencilerin ders kayıtlarını yolculukta veya tekrar yaparken kolayca dinleyebilmesi için hazırlanmıştır. Ses kaydını içeren özgün .goodnotes dosyanızı seçin; mevcut kaydı Goodnotes uygulamasını açmadan dinleyin.
 
 - Safari’de bağlantıyı açın; Paylaş → Ana Ekrana Ekle → Ekle adımlarıyla ana ekranınıza ekleyin.
 - TestFlight, davet kodu, Apple Developer üyeliği veya ChatGPT hesabı gerekmez.
@@ -22,7 +22,7 @@ PDF’den yeni ses üretmez. Ekran kilitliyken oynatma ve iPhone paylaşım davr
 
 ## English
 
-NotSes helps students revisit their lectures while commuting or studying. Select an original .goodnotes document containing an audio recording and listen without opening the Goodnotes app.
+GoodNotes_SoundListener_SesDinle helps students revisit their lectures while commuting or studying. Select an original .goodnotes document containing an audio recording and listen without opening the Goodnotes app.
 
 - Open the link in Safari and choose Share → Add to Home Screen → Add.
 - No ChatGPT account, TestFlight invitation or Apple Developer membership is needed to use the web app.
@@ -66,7 +66,7 @@ Mac universal (Apple Silicon + Intel), iPad simulator, and unsigned iPad device 
 
 **This is not an App Store or TestFlight release.** Mac test packages have an ad-hoc signature only; Developer ID signing and notarization remain unfinished. The iPad device archive is unsigned and cannot be installed as an ordinary IPA. Lock screen, Bluetooth, real documents and background behavior still need testing on physical user devices.
 
-[Apple build workflow](https://github.com/sirselimpusat/NotSes/actions/workflows/apple-build.yml)
+[Apple build workflow](https://github.com/sirselimpusat/GoodNotes_SoundListener_SesDinle/actions/workflows/apple-build.yml)
 
 ## Build
 
