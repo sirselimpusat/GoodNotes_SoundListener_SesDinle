@@ -33,7 +33,15 @@ GoodNotes_SoundListener_SesDinle helps students revisit their lectures while com
 
 This does not generate speech from PDFs. Lock-screen playback and sharing depend on the device/browser and need testing on your device. Some Goodnotes variants or audio codecs may not work. Maximum input size: 256 MB.
 
+## Varsayılan dosya filtresi / Default file filter
+
+“Dosya seç” düğmesi varsayılan olarak .goodnotes dosyalarını filtreler. Safari’nin Dosyalar ekranında filtre gösterimi cihaz ve tarayıcıya bağlı olabilir; gerekirse Dosyalar içinde .goodnotes dosyanızı seçin.
+
+The file picker defaults to .goodnotes documents. The exact filter presentation depends on the browser and OS. Direct audio input and drag-and-drop handling remain available where supported.
+
 ## Kaynak kod ve katkı / Source and contributions
+
+Current Safari source: [GoodNotes_SoundListener_SesDinle_Safari_Kaynak.zip](GoodNotes_SoundListener_SesDinle_Safari_Kaynak.zip). Extract it and serve it over HTTPS (localhost for development). Includes the PWA manifest, service worker and bundled fflate with its license.
 
 The repository also contains an experimental native Apple source package. No private student notes or lecture audio are included.
 
